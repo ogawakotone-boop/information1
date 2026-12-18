@@ -15,9 +15,12 @@
       const input = document.getElementById("taskInput");
       if(input.value === "") return;
 
-        const li = document.createElement("li");
-      li.textContent = input.value;
-      document.getElementById("taskList").appendChild(li);
+        const li = document.createElementById("li");
+      const taskList = document.getElementById("taskList");
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      
 
       input.value = "";
     }
