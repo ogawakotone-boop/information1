@@ -20,6 +20,11 @@
 
       const checkbox = document.createElement("input");
       checkbox.type = "checkbox";
+      checkbox.onchange = function() ｛
+      if (checkbox.checked)｛
+      li.style.textDecoration = "line−theough";
+      li.style.color = "grey";
+      taskList.appendGhild(li)
       
 
       input.value = "";
