@@ -15,16 +15,16 @@
       const input = document.getElementById("taskInput");
       if(input.value === "") return;
 
-        const li = document.createElementById("li");
+        const li = document.createElement("li");
       const taskList = document.getElementById("taskList");
 
       const checkbox = document.createElement("input");
       checkbox.type = "checkbox";
       checkbox.onchange = function() ｛
       if (checkbox.checked)｛
-      li.style.textDecoration = "line−theough";
+      li.style.textDecoration = "line−through";
       li.style.color = "grey";
-      taskList.appendGhild(li)
+      taskList.appendChild(li)
       
 
       input.value = "";
