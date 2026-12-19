@@ -33,10 +33,15 @@
     };
 
     li.appendChild(checkbox);
-    li.appendChild(document.createTextNode(" " + input.value));
-    taskList.appendChild(li);
+    const texDiv = document.createElement("div");
+      textDiv.innerHTML = "<strong>" + input.value + "</strong>"<br><small style='color: green;'>" + memo.value + "</small>";
+
+      li.appendChild(textDiv);
+      taskList.appendChild(li);
 
       input.value = "";
+      memo.value = "";
+      input.focus();
     }
     document.body.onclick = function(e) {
       if (e.target.tagName !== "INPUT" && e.target.tagName !== "BUTTON") {
