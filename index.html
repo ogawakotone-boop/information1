@@ -7,13 +7,14 @@
 </head>
 <body>
   <h1>やることリスト</h1>
-  <input type="text" id="taskInput" placeholder="やることを入力">
-  <input type="text" id="taskInput" placeholder="やることを入力（Enterで追加）" onkeydodwn="if(event.key === 'Enter')assTask()">
+  <input type="text" id="taskInput" placeholder="やることを入力" onkeydown="if(event.key === 'Enter')document.getElementById('memoInput').focus()">
+  <input type="text" id="memoInput" placeholder="教材や締切（Enterで追加）" onkeydown="if(event.key === 'Enter') addTask()">
   <ul id="taskList"></ul>
   <script>
     function addTask() {
       const input = document.getElementById("taskInput");
-      if(input.value === "") return;
+      const memo = document.getElementById("memoInput");
+      if (input.value.trim() === "") return;
 
         const li = document.createElement("li");
       const taskList = document.getElementById("taskList");
@@ -25,7 +26,7 @@
       li.style.textDecoration = "line−through";
       li.style.color = "green";
       taskList.appendChild(li);
-      } eles {
+      } else {
         li.style.textDecoration = "none";
         li.style.color = "pink" ;
     }
