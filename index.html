@@ -25,7 +25,15 @@
       li.style.textDecoration = "line−through";
       li.style.color = "grey";
       taskList.appendChild(li)
-      
+      setTimeout(function(){
+        li.remove();
+      },1000);
+    }
+    };
+
+    li.appendChild(xheckbox);
+    li.appendChild(document.createTextNode(" " + input.value));
+    taskList.appendChild(li);
 
       input.value = "";
     }
