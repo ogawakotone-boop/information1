@@ -8,7 +8,7 @@
 <body>
   <h1>やることリスト</h1>
   <input type="text" id="taskInput" placeholder="やることを入力">
-  <button onclick="addTask()">追加</button>
+  <input type="text" id="taskInput" placeholder="やることを入力（Enterで追加）" onkeydodwn="if(event.key === 'Enter')assTask()">
   <ul id="taskList"></ul>
   <script>
     function addTask() {
@@ -37,6 +37,11 @@
 
       input.value = "";
     }
+    document.body.onclick = function(e) {
+      if (e.target.tagName !== "INPUT" && e.target.tagName !== "BUTTON") {
+        document.getElementById("taskInput").focus();
+      }
+    };
   </script>
 </body>
 </html>
